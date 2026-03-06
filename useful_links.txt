@@ -1,0 +1,5 @@
+https://github.com/github/copilot-sdk/blob/main/docs/auth/byok.md
+https://github.com/github/copilot-sdk/blob/main/docs/mcp/overview.md
+https://github.com/github/copilot-sdk/blob/main/docs/getting-started.md
+https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli
+https://github.com/github/copilot-sdk

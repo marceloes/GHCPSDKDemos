@@ -1,1 +1,4 @@
 copilot
+fastmcp
+azure
+uv
