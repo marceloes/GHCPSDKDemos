@@ -27,7 +27,7 @@ async def main():
     await session.send_and_wait({"prompt":"Tell me another joke"})
     await client.stop()
 
-    # Later tp unsubscribe
+    # Later to unsubscribe
     unsubscribe()
 
 asyncio.run(main())

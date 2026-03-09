@@ -4,7 +4,10 @@ import sys
 from copilot import CopilotClient, PermissionHandler
 from copilot.tools import define_tool
 from copilot.generated.session_events import SessionEventType
+#from fastapi import requests
+import requests
 from pydantic import BaseModel, Field
+from urllib.parse import quote
 
 # Define the parameters for the tool using Pydantic
 class GetWeatherParams(BaseModel):
@@ -21,6 +24,16 @@ async def get_weather(params: GetWeatherParams) -> dict:
     condition = random.choice(conditions)
     return {"city": city, "temperature": f"{temp}°F", "condition": condition}
 
+@define_tool(description="Get the current weather for a city")
+async def get_weather2(params: GetWeatherParams) -> str:
+    city = quote(params.city)
+    try:
+        resp = requests.get(f"https://wttr.in/{city}", timeout=30)
+        resp.raise_for_status()
+        return resp.text
+    except requests.RequestException as e:
+        return f"Error fetching weather data: {e}"
+
 async def main():
     client = CopilotClient()
     await client.start()
@@ -30,7 +43,7 @@ async def main():
         "model": "gpt-4.1",
         "streaming": True,
         "on_permission_request": PermissionHandler.approve_all,
-        "tools": [get_weather]
+        "tools": [get_weather2]
     })
 
     # Handle events to print tool responses

@@ -18,10 +18,12 @@ def add(a: int, b: int) -> int:
    """Add two numbers"""
    logger.info(f"Tool called: add({a}, {b})")
    return a + b
+
 @mcp.tool()
 def get_secret_word() -> str:
    """Return a random secret word"""
    return random.choice(["apple", "banana", "cherry"])
+
 @mcp.tool()
 def get_current_weather(city: str) -> str:
    """Fetch current weather for a city"""

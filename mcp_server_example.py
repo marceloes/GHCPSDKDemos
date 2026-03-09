@@ -25,7 +25,7 @@ async def main():
         }
     })
 
-    response = await session.send_and_wait({"prompt": "What is the secret word?"})
+    response = await session.send_and_wait({"prompt": "What is the weather in Dallas TX?"})
 
     print(response.data.content)
 
