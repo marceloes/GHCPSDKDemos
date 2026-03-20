@@ -6,8 +6,7 @@ from copilot.generated.session_events import SessionEventType
 
 # Connect to model using default credential object
 credential = DefaultAzureCredential()
-#FOUNDRY_MODEL_URL = "https://marcelos-aifoundry-rsc.cognitiveservices.azure.com/openai/deployments/Mistral-Large-3/chat/completions?api-version=2024-05-01-preview"
-FOUNDRY_MODEL_URL = "https://marcelos-aifoundry-rsc.cognitiveservices.azure.com/openai/deployments/gpt-4o/chat/completions?api-version=2024-05-01-preview"
+FOUNDRY_MODEL_URL = "https://#########.cognitiveservices.azure.com/openai/deployments/gpt-4o/chat/completions?api-version=2024-05-01-preview"
 
 async def main():
     client = CopilotClient()
