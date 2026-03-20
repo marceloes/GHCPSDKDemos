@@ -31,6 +31,8 @@ async def main():
     def on_event(event):
         if event.type == SessionEventType.ASSISTANT_MESSAGE:
             print(event.data.content)
+        elif event.type == SessionEventType.ASSISTANT_MESSAGE_DELTA:
+            print(f"Received event: {event.type} with data: {event.data.delta_content}", end='', flush=True)
         elif event.type == SessionEventType.SESSION_IDLE:
             done.set()
         else:

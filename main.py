@@ -1,5 +1,6 @@
 import asyncio
 from copilot import CopilotClient
+
 async def main():
     client = CopilotClient()
     await client.start()

@@ -12,14 +12,16 @@ async def main():
     
     def handle_event(event):
         if event.type == SessionEventType.ASSISTANT_MESSAGE_DELTA:
-            sys.stdout.write( event.data.delta_content )
-            sys.stdout.flush()
-        if event.type == SessionEventType.SESSION_IDLE:
+            #print(f"Delta content: {event.data.delta_content}", flush=True, end="\n")         
+            print(f"{event.data.delta_content}", flush=True, end="")         
+        elif event.type == SessionEventType.SESSION_IDLE:
             print()
+        elif event.type == SessionEventType.ASSISTANT_MESSAGE:
+            print(f"\n\nFull content: {event.data.content}", flush=True, end="\n")
 
     session.on(handle_event)
 
-    await session.send_and_wait({"prompt":"Tell me a joke"})
+    await session.send_and_wait({"prompt":"Tell me a very long joke"})
 
     await client.stop()
 

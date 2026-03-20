@@ -13,17 +13,7 @@ from urllib.parse import quote
 class GetWeatherParams(BaseModel):
     city: str = Field(description="The city to get the weather for")
 
-# Define a tool that Copilto can call
-@define_tool(description="Get the current weather for a city")
-async def get_weather(params: GetWeatherParams) -> dict:
-    city = params.city
-
-    # Simulate getting weather data (replace with real API call)
-    conditions = ["sunny", "cloudy", "rainy", "snowy"]
-    temp = random.randint(50, 80)
-    condition = random.choice(conditions)
-    return {"city": city, "temperature": f"{temp}°F", "condition": condition}
-
+# Define a tool that Copilot can call
 @define_tool(description="Get the current weather for a city")
 async def get_weather2(params: GetWeatherParams) -> str:
     city = quote(params.city)

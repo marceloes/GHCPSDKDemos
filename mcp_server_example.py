@@ -9,7 +9,7 @@ async def main():
         "model": "gpt-5",
         "on_permission_request": PermissionHandler.approve_all,
         "mcp_servers": {
-            #Local MCP server hosted on port 8080
+            #Local MCP server hosted on port 4321
             "my-demo-mcp-server": {
                 "type": "http",
                 "url": "http://localhost:4321/mcp",
@@ -25,7 +25,8 @@ async def main():
         }
     })
 
-    response = await session.send_and_wait({"prompt": "What is the weather in Dallas TX?"})
+    #response = await session.send_and_wait({"prompt": "What is the weather in Dallas TX?"})
+    response = await session.send_and_wait({"prompt": "What is the secret word?"})
 
     print(response.data.content)
 
